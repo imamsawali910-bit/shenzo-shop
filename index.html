@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <title>Shenzo Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b16;--panel:#111729;--panel2:#151e33;--line:rgba(255,255,255,.09);--text:#f4f7ff;--muted:#9ba8c2;--blue:#6d8cff;--cyan:#56d8e8;--green:#25d366}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#17264b 0,transparent 38%),radial-gradient(ellipse at 100% 90%,#102b3a 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+    button{font:inherit;cursor:pointer}.wrap{width:min(100% - 32px,760px);margin:auto;min-height:100vh;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font:700 20px 'Space Grotesk';letter-spacing:.3px}.brand span{color:var(--cyan)}.status{font-size:12px;color:#9debc0;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.2);padding:7px 11px;border-radius:30px}
+    main{flex:1;display:flex;align-items:center;padding:24px 0 56px}.screen{display:none;width:100%;animation:rise .35s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}.hero h1{font:700 clamp(38px,9vw,66px)/1.04 'Space Grotesk';margin:0 0 18px;letter-spacing:-2px}.gradient{background:linear-gradient(100deg,#fff 15%,#8caaff 55%,#62e4e7);-webkit-background-clip:text;background-clip:text;color:transparent}.desc{color:var(--muted);font-size:15px;line-height:1.75;max-width:510px;margin:0 0 30px}
+    .primary,.secondary,.wa{border:0;border-radius:14px;padding:15px 20px;font-weight:800;transition:.2s}.primary{color:#07101d;background:linear-gradient(100deg,#8da7ff,#62e0e6);box-shadow:0 10px 30px rgba(90,139,255,.2)}.primary:hover,.wa:hover{transform:translateY(-2px);filter:brightness(1.06)}.secondary{color:var(--text);background:#1a243a;border:1px solid var(--line)}.wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#05210f;width:100%;text-decoration:none;margin-top:18px}
+    .section-head{margin-bottom:24px}.section-head h2{font:700 32px 'Space Grotesk';margin:0 0 8px}.section-head p{color:var(--muted);margin:0;line-height:1.6}
+    .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:linear-gradient(145deg,rgba(24,35,59,.96),rgba(14,20,35,.96));border:1px solid var(--line);border-radius:18px;padding:19px;text-align:left;color:var(--text);min-height:132px;transition:.2s}.product:hover{border-color:rgba(109,140,255,.7);transform:translateY(-3px);background:#192541}.emoji{font-size:25px;display:block;margin-bottom:14px}.product strong{display:block;font-size:15px;margin-bottom:5px}.product small{color:var(--muted);font-size:12px}
+    .panel{background:linear-gradient(145deg,rgba(21,30,51,.97),rgba(13,19,33,.97));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.22)}.back{border:0;background:none;color:var(--muted);padding:0;margin-bottom:22px;font-weight:700}.back:hover{color:white}.panel h2{font:700 27px 'Space Grotesk';margin:0 0 8px}.panel .sub{color:var(--muted);margin:0 0 22px;line-height:1.6}
+    .choices{display:grid;gap:10px}.choice{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;padding:15px 16px;border-radius:13px;color:var(--text);background:#10182a;border:1px solid var(--line);font-weight:700}.choice:hover{border-color:var(--blue);background:#17233c}.choice span:last-child{color:var(--cyan);font-size:13px}
+    .field{display:grid;gap:8px;margin:16px 0}.field label{font-size:13px;color:#c5cee0;font-weight:700}.field select,.field input{width:100%;padding:14px;border-radius:12px;background:#0d1526;color:white;border:1px solid var(--line);font:inherit;outline:none}.field select:focus,.field input:focus{border-color:var(--blue)}
+    .summary{background:#0c1424;border:1px solid var(--line);padding:16px;border-radius:14px;margin:18px 0;color:#c4cde0;line-height:1.8;font-size:14px}.summary b{color:white}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}
+    footer{padding:20px 0 24px;text-align:center;color:#68758e;font-size:12px} .footerline{height:1px;background:var(--line);margin-bottom:18px}
+    @media(max-width:480px){.wrap{width:min(100% - 26px,760px)}header{padding:18px 0}.product-grid{gap:10px}.product{padding:16px;min-height:125px}.panel{padding:19px}.section-head h2{font-size:28px}.hero h1{letter-spacing:-1.5px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">SHENZO<span>.</span></div><div class="status">● Marketplace aktif</div></header>
+  <main>
+    <section class="screen active hero" id="home">
+      <div class="eyebrow">Welcome to Shenzo</div>
+      <h1>Selamat datang di<br><span class="gradient">Shenzo Marketplace.</span></h1>
+      <p class="desc">Tempat untuk mencari kebutuhan digital dan layanan pilihanmu. Pilih produk yang kamu inginkan, lalu lanjutkan pesanan langsung melalui WhatsApp.</p>
+      <button class="primary" onclick="show('catalog')">Masuk Marketplace <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="screen" id="catalog">
+      <div class="section-head"><div class="eyebrow">Katalog produk</div><h2>Pilih produkmu</h2><p>Temukan layanan yang kamu butuhkan di Shenzo Marketplace.</p></div>
+      <div class="product-grid">
+        <button class="product" onclick="openProduct('jb')"><span class="emoji">🎮</span><strong>JB Akun ML / FF</strong><small>Jual atau beli akun game</small></button>
+        <button class="product" onclick="openProduct('ft')"><span class="emoji">🎬</span><strong>FT CS</strong><small>Pilihan harga mulai 1K</small></button>
+        <button class="product" onclick="openProduct('nokos')"><span class="emoji">📱</span><strong>Nokos WhatsApp</strong><small>Nomor Indonesia & luar negeri</small></button>
+        <button class="product" onclick="openProduct('sewa')"><span class="emoji">💬</span><strong>Sewa WA</strong><small>Hubungi admin untuk pemesanan</small></button>
+        <button class="product" onclick="openProduct('sosmed')"><span class="emoji">🚀</span><strong>Suntik Sosmed</strong><small>Followers, like, komen & view</small></button>
+      </div>
+    </section>
+
+    <section class="screen" id="detail">
+      <div class="panel">
+        <button class="back" onclick="show('catalog')">← Kembali ke produk</button>
+        <div class="eyebrow" id="detailEyebrow">Detail produk</div>
+        <h2 id="detailTitle">Pilih layanan</h2>
+        <p class="sub" id="detailSub">Pilih salah satu opsi di bawah ini.</p>
+        <div id="detailContent"></div>
+        <div id="detailSummary" class="summary" style="display:none"></div>
+        <a id="waButton" class="wa" href="#" target="_blank" rel="noopener" style="display:none">☏ Lanjut Chat WhatsApp</a>
+        <p class="hint" id="detailHint">Pilihanmu akan dimasukkan otomatis ke pesan WhatsApp.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footerline"></div>© 2026 Shenzo Marketplace · Made with care</footer>
+</div>
+<script>
+  const WA_NUMBER = 'https://wa.me/message/FGKOKIHWVG4OG1';
+  const screens = ['home','catalog','detail'];
+  let currentProduct = '';
+  let selection = {};
+  function show(id){
+    screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function waLink(message){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message);}
+  function setDetail(title,sub,content){
+    document.getElementById('detailTitle').textContent=title;
+    document.getElementById('detailSub').textContent=sub;
+    document.getElementById('detailContent').innerHTML=content;
+    document.getElementById('detailSummary').style.display='none';
+    document.getElementById('waButton').style.display='none';
+    document.getElementById('detailHint').style.display='block';
+    show('detail');
+  }
+  function choose(title, value, price=''){
+    selection={product:title,choice:value,price:price};
+    const summary=document.getElementById('detailSummary');
+    summary.style.display='block';
+    summary.innerHTML='<b>Pesanan kamu</b><br>'+escapeHtml(title)+'<br>'+escapeHtml(value)+(price?'<br>Harga: '+escapeHtml(price):'');
+    const msg='Halo Shenzo! Saya tertarik dengan produk berikut:\\nProduk: '+title+'\\nPilihan: '+value+(price?'\\nHarga: '+price:'')+'\\n\\nApakah masih tersedia?';
+    const btn=document.getElementById('waButton');btn.href=waLink(msg);btn.style.display='flex';
+    document.getElementById('detailHint').style.display='none';
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function openProduct(id){
+    currentProduct=id;
+    if(id==='jb'){
+      setDetail('JB Akun ML / FF','Pilih jenis akun yang kamu cari, lalu tentukan mau membeli atau menjual akun.',`
+        <div class="choices">
+          <button class="choice" onclick="jbType('Mobile Legends')">Akun ML <span>→</span></button>
+          <button class="choice" onclick="jbType('Free Fire')">Akun FF <span>→</span></button>
+        </div>`);return;
+    }
+    if(id==='ft'){
+      setDetail('FT CS','Pilih paket FT CS yang kamu inginkan.',`<div class="choices">${[1,2,3,4,5].map(n=>`<button class="choice" onclick="choose('FT CS','FT CS ${n}K','Rp${n}.000')">FT CS ${n}K <span>Rp${n}.000</span></button>`).join('')}</div>`);return;
+    }
+    if(id==='nokos'){
+      setDetail('Nokos WhatsApp','Pilih jenis nomor yang kamu butuhkan.',`
+        <div class="choices">
+          <button class="choice" onclick="choose('Nokos WhatsApp','Nokos Indonesia')">Nokos Indo <span>→</span></button>
+          <button class="choice" onclick="nokosLuar()">Nokos Luar Negeri <span>→</span></button>
+        </div>`);return;
+    }
+    if(id==='sewa'){
+      setDetail('Sewa WA','Untuk informasi dan pemesanan sewa WhatsApp, langsung hubungi admin.',`<div class="summary" style="display:block"><b>Produk:</b> Sewa WA<br>Silakan chat admin untuk menanyakan ketersediaan dan detail layanan.</div>`);
+      const btn=document.getElementById('waButton');btn.href=waLink('Halo Shenzo! Saya ingin bertanya dan memesan layanan Sewa WA. Apakah tersedia?');btn.style.display='flex';
+      document.getElementById('detailHint').style.display='none';return;
+    }
+    if(id==='sosmed'){
+      setDetail('Suntik Sosmed','Pilih jenis layanan sosial media yang kamu inginkan.',`<div class="choices">
+        <button class="choice" onclick="choose('Suntik Sosmed','Followers')">Followers <span>→</span></button>
+        <button class="choice" onclick="choose('Suntik Sosmed','Like')">Like <span>→</span></button>
+        <button class="choice" onclick="choose('Suntik Sosmed','Komen')">Komen <span>→</span></button>
+        <button class="choice" onclick="choose('Suntik Sosmed','View')">View <span>→</span></button>
+      </div>`);return;
+    }
+  }
+  function jbType(type){
+    setDetail('JB '+type,'Kamu ingin membeli atau menjual akun '+type+'?',`
+      <div class="choices">
+        <button class="choice" onclick="choose('JB Akun '+type,'Mau beli akun')">Mau beli <span>→</span></button>
+        <button class="choice" onclick="choose('JB Akun '+type,'Mau jual akun')">Mau jual <span>→</span></button>
+      </div>`);
+  }
+  function nokosLuar(){
+    setDetail('Nokos Luar Negeri','Pilih negara untuk melanjutkan pesanan.',`
+      <div class="field"><label for="country">Negara tujuan</label><select id="country">
+        <option value="">-- Pilih negara --</option>
+        <option>Amerika Serikat</option><option>Inggris</option><option>Malaysia</option><option>Singapura</option><option>Thailand</option><option>Vietnam</option><option>Filipina</option><option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Brasil</option><option>Kanada</option><option>Negara lain (tanyakan admin)</option>
+      </select></div><button class="primary" onclick="countryChoice()">Lanjutkan →</button>`);
+  }
+  function countryChoice(){
+    const c=document.getElementById('country').value;
+    if(!c){alert('Pilih negara terlebih dahulu ya.');return;}
+    choose('Nokos WhatsApp Luar Negeri','Negara: '+c);
+  }
+</script>
+</body>
+</html>
